@@ -1,0 +1,152 @@
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <span>Nexa<span class="brand-highlight">AI</span></span>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">WORKSPACE</p>
+
+      <a routerLink="/dashboard" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <span>⌂</span> Dashboard
+      </a>
+
+      <a routerLink="/chat" routerLinkActive="active">
+        <span>◈</span> AI Chat
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">AI TOOLS</p>
+
+      <a class="disabled-link">
+        <span>✍</span> AI Writer
+        <small>SOON</small>
+      </a>
+
+      <a class="disabled-link">
+        <span>⌘</span> Coding Assistant
+        <small>SOON</small>
+      </a>
+
+      <a class="disabled-link">
+        <span>▤</span> Document AI
+        <small>SOON</small>
+      </a>
+
+      <a class="disabled-link">
+        <span>▥</span> Data Analyst
+        <small>SOON</small>
+      </a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <a class="disabled-link">
+        <span>⚙</span> Settings
+      </a>
+
+      <div class="profile">
+        <div class="avatar">N</div>
+        <div>
+          <strong>NexaAI User</strong>
+          <small>Free Plan</small>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <span class="breadcrumb">Workspace / Dashboard</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="plan-badge">FREE PLAN</span>
+        <div class="user-avatar">N</div>
+      </div>
+    </header>
+
+    <section class="dashboard-content">
+
+      <div class="welcome-section">
+        <div>
+          <span class="welcome-tag">YOUR AI WORKSPACE</span>
+          <h1>Welcome to NexaAI <span>✦</span></h1>
+          <p>Your intelligent workspace. What would you like to create today?</p>
+        </div>
+      </div>
+
+      <!-- Prompt box -->
+      <div class="prompt-card">
+        <div class="prompt-heading">
+          <span>✦</span> Start with AI
+        </div>
+
+        <p>Choose AI Chat to start your first conversation.</p>
+
+        <a routerLink="/chat" class="prompt-button">
+          Start a conversation <span>→</span>
+        </a>
+      </div>
+
+      <!-- Tools -->
+      <div class="tools-heading">
+        <div>
+          <h2>Explore AI Tools</h2>
+          <p>Everything you need in one intelligent platform.</p>
+        </div>
+        <span class="tool-count">06 TOOLS</span>
+      </div>
+
+      <div class="tools-grid">
+
+        @for (tool of tools; track tool.title) {
+          <article class="tool-card">
+
+            <div class="tool-top">
+              <div class="tool-icon">{{ tool.icon }}</div>
+
+              @if (tool.status === 'available') {
+                <span class="available-badge">Available</span>
+              } @else {
+                <span class="soon-badge">Coming soon</span>
+              }
+            </div>
+
+            <h3>{{ tool.title }}</h3>
+            <p>{{ tool.description }}</p>
+
+            @if (tool.route) {
+              <a [routerLink]="tool.route" class="tool-action">
+                Open tool <span>→</span>
+              </a>
+            } @else {
+              <span class="tool-action muted">
+                Coming soon <span>→</span>
+              </span>
+            }
+
+          </article>
+        }
+
+      </div>
+
+      <footer class="dashboard-footer">
+        © 2026 NexaAI. All rights reserved.
+      </footer>
+
+    </section>
+
+  </main>
+
+</div>

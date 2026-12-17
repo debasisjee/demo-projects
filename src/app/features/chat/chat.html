@@ -1,0 +1,29 @@
+<div class="chat-container">
+
+  <h2>NexaAI Assistant</h2>
+
+  <div class="chat-response">
+    {{ reply() }}
+  </div>
+
+  <div class="chat-input">
+
+    <input
+      type="text"
+      [ngModel]="message()"
+      (ngModelChange)="message.set($event)"
+      placeholder="Ask me anything..."
+      (keyup.enter)="sendMessage()"
+    />
+
+    <button
+      (click)="sendMessage()"
+      [disabled]="loading() || !message().trim()">
+
+      {{ loading() ? 'Thinking...' : 'Send' }}
+
+    </button>
+
+  </div>
+
+</div>
