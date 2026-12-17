@@ -11,7 +11,6 @@ import { AiChatService } from '../../core/services/ai-chat';
   styleUrl: './chat.scss'
 })
 export class Chat {
-// test
   private aiService = inject(AiChatService);
 
   message = signal(''); 
