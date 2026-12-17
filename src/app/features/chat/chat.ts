@@ -4,14 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { AiChatService } from '../../core/services/ai-chat';
 
 @Component({
-  selector: 'app-chat',
+  selector: 'app-chat', 
   standalone: true,
   imports: [FormsModule],
   templateUrl: './chat.html',
   styleUrl: './chat.scss'
 })
 export class Chat {
-
+// test
   private aiService = inject(AiChatService);
 
   message = signal(''); 
