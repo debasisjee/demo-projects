@@ -14,7 +14,7 @@ export class Chat {
 
   private aiService = inject(AiChatService);
 
-  message = signal('');
+  message = signal(''); 
   reply = signal('');
   loading = signal(false);
 
